@@ -1,0 +1,5 @@
+langchain==1.5.2
+langchain-ollama==1.2.0
+langgraph
+python-dotenv==1.2.4
+streamlit==1.68.0

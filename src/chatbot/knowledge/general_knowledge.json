@@ -1,0 +1,163 @@
+
+[
+  {
+    "topic": "Biryani",
+    "keywords": [
+      "biryani",
+      "biriyani",
+      "chicken biryani",
+      "veg biryani",
+      "mutton biryani",
+      "biryani recipe",
+      "how to cook biryani",
+      "ingredients for biryani"
+    ],
+    "content": "Biryani is a South Asian rice dish made with aromatic rice, spices, and ingredients such as meat, vegetables or eggs. Recipes vary by region and cooking tradition. Common ingredients include basmati rice, onions, ginger, garlic, yogurt, and spices. Lentils are not a standard main ingredient in traditional biryani. Biryani is commonly served with raita or salan.",
+    "recipe": {
+      "name": "Basic Chicken Biryani",
+      "servings": 4,
+      "ingredients": [
+        "2 cups basmati rice",
+        "500 grams chicken",
+        "2 medium onions, thinly sliced",
+        "1/2 cup plain yogurt",
+        "1 tablespoon ginger-garlic paste",
+        "2 tomatoes, chopped",
+        "2 tablespoons cooking oil or ghee",
+        "1 teaspoon red chilli powder",
+        "1/2 teaspoon turmeric powder",
+        "1 teaspoon garam masala",
+        "Whole spices such as bay leaf, cardamom, cloves and cinnamon",
+        "Fresh coriander and mint leaves",
+        "Salt to taste",
+        "Water as needed"
+      ],
+      "steps": [
+        "Wash and soak the basmati rice for about 20 to 30 minutes.",
+        "Heat oil or ghee in a heavy pot and cook the sliced onions until golden.",
+        "Add ginger-garlic paste and cook briefly.",
+        "Add chicken, tomatoes, yogurt, chilli powder, turmeric, garam masala and salt. Cook until the chicken is mostly cooked and the masala is well combined.",
+        "In a separate pot, boil water with whole spices and salt. Add the soaked rice and cook until it is about 70 percent cooked. Drain the rice.",
+        "Layer the partially cooked rice over the chicken masala. Add coriander and mint leaves.",
+        "Cover the pot tightly and cook on low heat until the chicken is fully cooked and the rice is tender.",
+        "Check that the thickest pieces of chicken reach an internal temperature of 74 degrees Celsius before serving."
+      ],
+      "serving": "Serve hot with raita or salan."
+    }
+  },
+  {
+    "topic": "Large Language Models (LLM)",
+    "keywords": [
+      "llm",
+      "llms",
+      "large language model",
+      "large language models",
+      "language model",
+      "what is llm",
+      "generative ai",
+      "natural language processing",
+      "qwen",
+      "gpt",
+      "llama"
+    ],
+    "content": "LLM stands for Large Language Model. It is a type of artificial intelligence model trained on very large amounts of text data to learn patterns and relationships in language. LLMs can understand and generate human-like text and perform tasks such as answering questions, summarizing documents, translating languages, explaining concepts and generating computer code. Many modern LLMs use the Transformer neural network architecture. Examples include GPT, Qwen and Llama. LLMs generate responses based on patterns learned during training and can sometimes produce incorrect or misleading information, so important answers should be checked against reliable sources.",
+    "source": "IBM",
+    "source_url": "https://www.ibm.com/think/topics/large-language-models"
+  },
+  {
+    "topic": "Dengue",
+    "keywords": [
+      "dengue",
+      "dengue fever",
+      "dengue virus",
+      "mosquito borne disease",
+      "aedes aegypti",
+      "aedes albopictus",
+      "dengue symptoms",
+      "causes of dengue",
+      "dengue transmission",
+      "what is dengue"
+    ],
+    "content": "Dengue is a viral infection caused by the dengue virus (DENV). It is mainly transmitted to humans through the bites of infected female Aedes mosquitoes, especially Aedes aegypti. Common symptoms include high fever, headache, pain behind the eyes, muscle and joint pain, nausea, vomiting and skin rash. Some people have no symptoms. Severe dengue can cause severe abdominal pain, persistent vomiting, bleeding, breathing difficulties and other serious complications. People with warning signs of severe dengue should seek immediate medical care. Prevention includes avoiding mosquito bites and removing standing water where mosquitoes can breed. There is no specific antiviral treatment for dengue.",
+    "source": "World Health Organization",
+    "source_url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+  },
+  {
+    "topic": "Soil Colour",
+    "keywords": [
+      "soil",
+      "soil colour",
+      "soil color",
+      "colour of soil",
+      "color of soil",
+      "types of soil colour",
+      "black soil",
+      "red soil",
+      "brown soil",
+      "yellow soil",
+      "grey soil",
+      "gray soil",
+      "soil minerals",
+      "organic matter in soil"
+    ],
+    "content": "Soil does not have one fixed colour. It can be black, dark brown, brown, red, yellow, grey, white or other shades. Soil colour depends on its mineral composition, organic matter, iron compounds, moisture and drainage conditions. Organic matter commonly makes soil darker or black. Iron oxides can produce red, orange, yellow or brown colours. Grey colours can indicate reduced iron conditions and sometimes prolonged water saturation. Soil colour can provide clues about soil composition and drainage, but colour alone does not determine soil fertility.",
+    "source": "USDA Natural Resources Conservation Service",
+    "source_url": "https://www.nrcs.usda.gov/sites/default/files/2023-01/SSIR51.pdf"
+  },
+{
+  "topic": "OpenAI",
+  "keywords": [
+    "openai",
+    "what is openai",
+    "about openai",
+    "openai company",
+    "openai organization",
+    "openai products",
+    "chatgpt",
+    "openai foundation",
+    "openai group"
+  ],
+  "content": "OpenAI is an artificial intelligence research and deployment company founded in 2015. Its mission is to ensure that artificial general intelligence benefits all of humanity. OpenAI develops AI models, tools and products. Its products and technologies include ChatGPT, GPT models, DALL-E, Whisper and Codex. Developers can also use the OpenAI API to build AI-powered applications. OpenAI has a structure consisting of the nonprofit OpenAI Foundation and the for-profit OpenAI Group, which operates as a public benefit corporation. The OpenAI Foundation governs the Group.",
+  "source": "Official OpenAI website",
+  "source_url": "https://openai.com/about/"
+},
+
+{
+  "topic": "June 2 Sun Sign",
+  "keywords": [
+    "june 2",
+    "june second",
+    "june 2 zodiac",
+    "june 2 sun sign",
+    "sun sign june 2",
+    "zodiac sign june 2",
+    "born on june 2",
+    "person born on june 2"
+  ],
+  "content": "According to Western tropical astrology, a person born on June 2 has the sun sign Gemini. Gemini season generally runs from May 21 to June 20. This is an astrology convention, not a scientific personality classification.",
+  "answer_mode": "direct",
+  "source": "Zodiac date reference",
+  "source_url": "https://zodiacs.org/birthday/june-2/"
+},
+{
+  "topic": "Volcano Colours",
+  "keywords": [
+    "volcano",
+    "volcano colour",
+    "volcano color",
+    "colour of volcano",
+    "color of volcano",
+    "lava colour",
+    "lava color",
+    "volcanic rocks",
+    "volcanic ash colour",
+    "volcanic ash color"
+  ],
+  "content": "Volcanoes and their materials do not have one fixed colour. Molten lava can glow red, orange or yellow when extremely hot. As lava cools, it commonly becomes dark grey or black. Volcanic rocks can also appear grey, brown, red or other colours depending on their mineral composition and weathering. Volcanic ash is commonly grey or tan, although its colour varies.",
+  "answer_mode": "direct",
+  "source": "United States Geological Survey",
+  "source_url": "https://pubs.usgs.gov/gip/volc/nature.html"
+}
+
+
+]

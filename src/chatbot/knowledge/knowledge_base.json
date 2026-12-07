@@ -1,0 +1,209 @@
+
+[
+  {
+    "topic": "Python Lists and Tuples",
+    "keywords": ["python", "list", "tuple", "mutable", "immutable", "indexing", "data structures"],
+    "content": "A Python list is an ordered, mutable collection. Lists use square brackets, for example: numbers = [1, 2, 3]. List elements can be accessed using indexing, such as numbers[0], and can be modified, added or removed. A Python tuple is an ordered, immutable collection. Tuples commonly use parentheses, for example: numbers = (1, 2, 3). Tuples also support indexing, such as numbers[0], but their elements cannot be reassigned after creation. The main difference between lists and tuples is mutability, not indexing."
+  },
+
+{
+  "topic": "Retrieval-Augmented Generation",
+  "keywords": [
+    "rag",
+    "retrieval",
+    "augmented",
+    "generation",
+    "embedding",
+    "chunking",
+    "vector database",
+    "document",
+    "context",
+    "similarity search",
+    "prompt augmentation",
+    "practical example"
+  ],
+  "content": "RAG stands for Retrieval-Augmented Generation. It is a technique that retrieves relevant external information and provides it to a language model as context before the model generates an answer. RAG does not require retraining the language model. Text generation alone is not a complete RAG implementation.",
+  "steps": [
+    {
+      "name": "Document Loading",
+      "explanation": "Load a source document, such as a PDF, and extract its text. Example: use PyMuPDF (fitz) to read text from a PDF."
+    },
+    {
+      "name": "Chunking",
+      "explanation": "Divide the extracted text into smaller, manageable sections called chunks. Chunking helps retrieve relevant information instead of processing the entire document."
+    },
+    {
+      "name": "Embedding",
+      "explanation": "Convert each text chunk into a numerical vector using an embedding model. Similar meanings can have vectors that are close together in vector space."
+    },
+    {
+      "name": "Indexing",
+      "explanation": "Store the chunk vectors and their associated text in a searchable index or vector database so they can be retrieved later."
+    },
+    {
+      "name": "Retrieval",
+      "explanation": "Convert the user's question into a vector and search for the most relevant document chunks using similarity search."
+    },
+    {
+      "name": "Prompt Augmentation",
+      "explanation": "Add the retrieved text to the language model's prompt along with the user's question. This gives the model relevant external context."
+    },
+    {
+      "name": "Generation",
+      "explanation": "The language model uses the question and retrieved context to generate a natural-language answer grounded in the available information."
+    }
+  ],
+  "example": {
+    "scenario": "A student uploads a Python programming PDF and asks: What is a Python tuple?",
+    "process": [
+      "The application extracts text from the uploaded PDF.",
+      "The extracted text is divided into smaller chunks.",
+      "An embedding model converts the chunks into numerical vectors.",
+      "The vectors and their text are stored in a searchable index.",
+      "The application searches for chunks relevant to the question about Python tuples.",
+      "The retrieved passages about tuples are added to the LLM prompt.",
+      "The LLM generates an answer using the retrieved PDF information."
+    ],
+    "result": "A Python tuple is an ordered and immutable collection. It supports indexing, but its elements cannot be reassigned after creation."
+  }
+},
+
+  {
+    "topic": "LangChain and LangGraph",
+    "keywords": ["langchain", "langgraph", "framework", "workflow", "nodes", "edges", "state", "llm", "tools"],
+    "content": "LangChain is a framework for developing applications powered by language models. It provides components for integrating models, prompts, tools, retrievers and other application components. Example: a question-answering pipeline that sends a question through a prompt template to an LLM and returns the answer. LangGraph is a framework for building stateful, controllable and multi-step AI workflows using graphs. Its main concepts include nodes, edges and shared state. It supports conditional routing, cycles and persistence. Example: a research assistant with nodes for searching documents, checking results and generating an answer. The workflow can decide whether to retrieve more information before responding. LangChain and LangGraph can be used together. LangChain provides useful application components, while LangGraph provides workflow orchestration."
+  },
+
+{
+  "topic": "Object-Oriented Programming in Python",
+  "keywords": [
+    "oop",
+    "object oriented programming",
+    "class",
+    "object",
+    "encapsulation",
+    "inheritance",
+    "polymorphism",
+    "abstraction",
+    "self",
+    "constructor",
+    "init",
+    "method"
+  ],
+  "content": "Object-Oriented Programming (OOP) organizes code using classes and objects. A class defines attributes and methods, while an object is an instance of a class. The four main principles are encapsulation, inheritance, polymorphism, and abstraction.",
+  "steps": [
+    {
+      "name": "Encapsulation",
+      "explanation": "Encapsulation combines data and methods within a class and controls access to internal data. Python supports name mangling through double-underscore attributes. This is not strict privacy, but it helps prevent accidental direct access."
+    },
+    {
+      "name": "Inheritance",
+      "explanation": "Inheritance allows a child class to reuse and extend the attributes and methods of a parent class. Python supports inheritance through class definitions and super()."
+    },
+    {
+      "name": "Polymorphism",
+      "explanation": "Polymorphism allows different objects to respond differently to the same method call. For example, Dog and Cat can both implement speak() but return different messages."
+    },
+    {
+      "name": "Abstraction",
+      "explanation": "Abstraction exposes essential functionality while hiding implementation details. Python supports formal abstraction using abstract base classes from the abc module and the abstractmethod decorator."
+    }
+  ],
+  "example": {
+    "scenario": "Create an Animal abstract base class and implement Dog and Cat subclasses to demonstrate all four OOP principles.",
+    "process": [
+      "Create an abstract Animal class using ABC.",
+      "Store the animal name in a double-underscore attribute and expose it through a property to demonstrate encapsulation.",
+      "Declare speak() as an abstract method.",
+      "Create Dog and Cat classes that inherit from Animal and implement their own speak() methods.",
+      "Create objects and call speak() to demonstrate polymorphism."
+    ],
+    "code": "from abc import ABC, abstractmethod\n\nclass Animal(ABC):\n    def __init__(self, name):\n        self.__name = name\n\n    @property\n    def name(self):\n        return self.__name\n\n    @abstractmethod\n    def speak(self):\n        pass\n\nclass Dog(Animal):\n    def speak(self):\n        return f\"{self.name} says Woof!\"\n\nclass Cat(Animal):\n    def speak(self):\n        return f\"{self.name} says Meow!\"\n\ndog = Dog(\"Buddy\")\ncat = Cat(\"Whiskers\")\n\nprint(dog.speak())\nprint(cat.speak())",
+    "output": "Buddy says Woof!\nWhiskers says Meow!",
+    "result": "The example demonstrates encapsulation through the private-style name attribute, inheritance through Dog and Cat extending Animal, polymorphism through their different speak() implementations, and abstraction through the abstract Animal class."
+  }
+},
+
+
+{
+  "topic": "SQL Fundamentals: WHERE, HAVING and GROUP BY",
+  "keywords": [
+    "sql",
+    "where",
+    "having",
+    "group by",
+    "aggregate",
+    "aggregation",
+    "count",
+    "sum",
+    "average",
+    "filter rows",
+    "filter groups",
+    "database",
+    "query"
+  ],
+  "content": "SQL (Structured Query Language) is used to manage and query relational databases. WHERE filters individual rows before grouping and aggregation. GROUP BY groups rows that share the same values in specified columns. HAVING filters groups after grouping and is commonly used with aggregate functions such as COUNT(), SUM(), and AVG().",
+  "steps": [
+    {
+      "name": "WHERE",
+      "explanation": "WHERE filters individual records before GROUP BY and aggregation. For example, WHERE salary > 50000 selects employees whose salary exceeds 50000."
+    },
+    {
+      "name": "GROUP BY",
+      "explanation": "GROUP BY combines rows with matching values into groups. For example, GROUP BY department creates one group for each department."
+    },
+    {
+      "name": "HAVING",
+      "explanation": "HAVING filters groups after GROUP BY. It can filter using aggregate results such as COUNT(*) > 5."
+    }
+  ],
+  "example": {
+    "scenario": "An employee table contains employee_id, name, department, and salary. Find departments that have more than two employees earning over 50000.",
+    "process": [
+      "WHERE salary > 50000 filters individual employees.",
+      "GROUP BY department groups the remaining employees by department.",
+      "COUNT(*) calculates the number of qualifying employees in each department.",
+      "HAVING COUNT(*) > 2 keeps only departments with more than two qualifying employees."
+    ],
+    "code": "SELECT department, COUNT(*) AS employee_count\nFROM employees\nWHERE salary > 50000\nGROUP BY department\nHAVING COUNT(*) > 2;",
+    "output": "The query returns each department with more than two employees earning over 50000, together with the count of those qualifying employees.",
+    "result": "WHERE filters rows before grouping, while HAVING filters grouped results after aggregation."
+  }
+},
+{
+  "topic": "SQL: Second-Highest Salary",
+  "keywords": [
+    "second highest salary",
+    "second highest",
+    "second largest salary",
+    "nth highest salary",
+    "salary ranking",
+    "employees salary"
+  ],
+  "content": "To find the second-highest distinct salary in an employees table, first find the maximum salary. Then find the maximum salary that is strictly less than that value. This returns the second-highest distinct salary. If fewer than two distinct salaries exist, the result is NULL.",
+  "example": {
+    "scenario": "Find the second-highest distinct salary from an employees table.",
+    "code": "SELECT MAX(salary) AS second_highest_salary\nFROM employees\nWHERE salary < (\n    SELECT MAX(salary)\n    FROM employees\n);",
+    "output": "Returns the second-highest distinct salary. Returns NULL if fewer than two distinct salaries exist.",
+    "result": "The inner query finds the highest salary. The outer query finds the highest salary below it."
+  }
+},
+{
+  "topic": "SQL: DELETE, TRUNCATE and DROP",
+  "keywords": [
+    "delete truncate drop",
+    "delete command",
+    "truncate command",
+    "drop command",
+    "delete vs truncate",
+    "truncate vs drop",
+    "sql delete",
+    "sql truncate",
+    "sql drop"
+  ],
+  "content": "DELETE removes selected rows from a table using an optional WHERE condition. Without WHERE, it removes all rows. TRUNCATE removes all rows from a table while keeping the table structure. DROP TABLE removes the entire table, including its structure and data. DROP DATABASE removes the database and its contents. Transaction and identity-reset behaviour can vary between database systems.",
+  "answer_mode": "direct"
+}
+
+
+]
