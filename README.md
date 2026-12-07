@@ -66,7 +66,7 @@ LangChain-Chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/LangChain-Chatbot.git
+git clone https://github.com/Gayatri0222/LangChain-Chatbot.git
 cd LangChain-Chatbot
 ```
 
