@@ -1,5 +1,6 @@
 
 import re
+import time
 
 from langgraph.graph import StateGraph, START, MessagesState
 from langchain_core.messages import AIMessage, SystemMessage
@@ -320,6 +321,19 @@ def create_chatbot():
         conversation = state["messages"]
         question = str(conversation[-1].content)
         
+                # Handle simple greetings without calling the LLM.
+        if re.fullmatch(
+            r"\s*(hi|hello|hey|good morning|good afternoon|"
+            r"good evening|howdy)[!?.\s]*",
+            question,
+            re.IGNORECASE
+        ):
+            return {
+                "messages": [
+                    AIMessage(content="Hello! How can I help you today?")
+                ]
+            }
+        
         # Resolve recipe follow-up questions using conversation history.
         recipe_follow_up = re.search(
             r"\b(its|that|this|same)\s+"
@@ -582,41 +596,49 @@ def create_chatbot():
                 SystemMessage(content=knowledge_context)
             )
 
-        # Step 6: Generate the natural-language answer.
+        # Step 6: Generate the natural-language answer and measure its time.
+        start_time = time.perf_counter()
+
         response = llm.invoke(prompt_messages)
-        
-        # Validate generated Python code syntax.
-        is_valid, validation_message = validate_python_code(
-            str(response.content)
-        )
 
-        if not is_valid:
-            print("\nCODE VALIDATION FAILED:", validation_message)
+        end_time = time.perf_counter()
 
-            correction_prompt = (
-                "The following Python code contains a syntax error.\n"
-                f"{validation_message}\n\n"
-                "Correct the code. Preserve the original task.\n"
-                "Return the complete corrected answer with a Python code block.\n\n"
-                f"Original answer:\n{response.content}"
-            )
-
-            corrected_response = llm.invoke(correction_prompt)
+        print(f"\nLLM RESPONSE TIME: {end_time - start_time:.2f} seconds")        
+        # Validate Python code only when the user requests code.
+        if is_code_request:
 
             is_valid, validation_message = validate_python_code(
-                str(corrected_response.content)
+                str(response.content)
             )
 
-            if is_valid:
-                response = corrected_response
-            else:
-                response = AIMessage(
-                    content=(
-                        "I generated Python code, but it failed syntax validation. "
-                        "I cannot provide it as a working solution.\n\n"
-                        f"Validation detail: {validation_message}"
-                    )
+            if not is_valid:
+                print("\nCODE VALIDATION FAILED:", validation_message)
+
+                correction_prompt = (
+                    "The following Python code contains a syntax error.\n"
+                    f"{validation_message}\n\n"
+                    "Correct the code. Preserve the original task.\n"
+                    "Return the complete corrected answer with a Python code block.\n\n"
+                    f"Original answer:\n{response.content}"
                 )
+
+                corrected_response = llm.invoke(correction_prompt)
+
+                is_valid, validation_message = validate_python_code(
+                    str(corrected_response.content)
+                )
+
+                if is_valid:
+                    response = corrected_response
+                else:
+                    response = AIMessage(
+                        content=(
+                            "I generated Python code, but it failed syntax validation. "
+                            "I cannot provide it as a working solution.\n\n"
+                            f"Validation detail: {validation_message}"
+                        )
+                    )
+
         
         # Clearly label AI-generated recipes as unverified.
         if re.search(

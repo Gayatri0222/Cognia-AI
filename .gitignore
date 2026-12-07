@@ -34,3 +34,5 @@ Thumbs.db
 
 # IDE settings
 .vscode/
+# Demo videos
+*.mp4

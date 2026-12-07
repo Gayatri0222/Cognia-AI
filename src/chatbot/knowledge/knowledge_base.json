@@ -1,11 +1,21 @@
 
 [
-  {
-    "topic": "Python Lists and Tuples",
-    "keywords": ["python", "list", "tuple", "mutable", "immutable", "indexing", "data structures"],
-    "content": "A Python list is an ordered, mutable collection. Lists use square brackets, for example: numbers = [1, 2, 3]. List elements can be accessed using indexing, such as numbers[0], and can be modified, added or removed. A Python tuple is an ordered, immutable collection. Tuples commonly use parentheses, for example: numbers = (1, 2, 3). Tuples also support indexing, such as numbers[0], but their elements cannot be reassigned after creation. The main difference between lists and tuples is mutability, not indexing."
-  },
 
+{
+  "topic": "Python Lists and Tuples",
+  "keywords": [
+    "python",
+    "list",
+    "tuple",
+    "mutable",
+    "immutable",
+    "indexing",
+    "data structures",
+    "list vs tuple",
+    "difference between list and tuple"
+  ],
+  "content": "A Python list is an ordered, mutable collection. Lists use square brackets, for example: numbers = [1, 2, 3]. Lists can contain items of different data types, such as integers, strings, floats and booleans. List elements can be accessed using indexing and can be modified, added or removed. A Python tuple is an ordered, immutable collection. Tuples commonly use parentheses, for example: numbers = (1, 2, 3). Tuples can also contain items of different data types and support indexing, but their elements cannot be reassigned after creation. The main difference between lists and tuples is mutability, not indexing or the types of values they can contain."
+},
 {
   "topic": "Retrieval-Augmented Generation",
   "keywords": [

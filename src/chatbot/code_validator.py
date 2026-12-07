@@ -26,6 +26,8 @@ def validate_python_code(response):
         try:
             ast.parse(code)
         except SyntaxError as error:
-            return False, f"Python syntax error: {error}"
-
+            return False, (
+                f"Python syntax error: {error}\n"
+                f"Extracted code:\n{code}"
+            )
     return True, "Python syntax is valid."

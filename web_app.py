@@ -305,29 +305,36 @@ def show(i, role, message):
 
 
 # Main area
+# The welcome screen lives in one slot that is emptied as soon as a chat has
+# messages, so no faded leftovers show while the AI is thinking.
+welcome = st.empty()
+question = None
+
 if not chat["messages"]:
 
-    st.markdown(
-        '''<div class="hello"><div class="hero-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff"
-                 stroke-width="1.4" stroke-linejoin="round">
-              <path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/>
-              <path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>
-            </svg></div><span>How can I help you today?</span></div>''',
-        unsafe_allow_html=True
-    )
+    with welcome.container():
 
-    question = st.container().chat_input("Message Cognia AI...")
+        st.markdown(
+            '''<div class="hello"><div class="hero-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff"
+                     stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/>
+                  <path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/>
+                </svg></div><span>How can I help you today?</span></div>''',
+            unsafe_allow_html=True
+        )
 
-    ideas = [
-        "💡 Explain an idea",
-        "✍️ Help me write",
-        "📚 Teach me something"
-    ]
+        question = st.chat_input("Message Cognia AI...")
 
-    for n, (col, idea) in enumerate(zip(st.columns(3), ideas)):
-        if col.button(idea, key=f"idea{n}", use_container_width=True):
-            question = idea[2:].strip()
+        ideas = [
+            "💡 Explain an idea",
+            "✍️ Help me write",
+            "📚 Teach me something"
+        ]
+
+        for n, (col, idea) in enumerate(zip(st.columns(3), ideas)):
+            if col.button(idea, key=f"idea{n}", use_container_width=True):
+                question = idea[2:].strip()
 
 else:
     for i, m in enumerate(chat["messages"]):
