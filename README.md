@@ -34,7 +34,7 @@ The project is designed to run locally without requiring paid LLM APIs.
 ## Project Structure
 
 ```text
-LangChain-Chatbot/
+Cognia-AI/
 │
 ├── src/
 │   └── chatbot/
@@ -51,10 +51,9 @@ LangChain-Chatbot/
 │           ├── general_knowledge.json
 │           └── retriever.py
 │
-├── tests/
-│
 ├── web_app.py
 ├── app.py
+├── test_retrieval.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
@@ -66,8 +65,8 @@ LangChain-Chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Gayatri0222/LangChain-Chatbot.git
-cd LangChain-Chatbot
+git clone https://github.com/Gayatri0222/Cognia-AI.git
+cd Cognia-AI
 ```
 
 ### 2. Create a virtual environment
@@ -76,10 +75,10 @@ cd LangChain-Chatbot
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate it on Windows PowerShell:
 
 ```powershell
-venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
@@ -88,13 +87,28 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 4. Install Ollama
+### 4. Configure environment variables
+
+Create your local `.env` file from the example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+The default configuration uses:
+
+```env
+OLLAMA_MODEL=qwen2.5:0.5b-instruct
+OLLAMA_BASE_URL=http://localhost:11434
+```
+
+### 5. Install Ollama
 
 Download and install Ollama from:
 
 https://ollama.com/
 
-### 5. Download the language model
+### 6. Download the language model
 
 ```bash
 ollama pull qwen2.5:0.5b-instruct
@@ -102,13 +116,38 @@ ollama pull qwen2.5:0.5b-instruct
 
 Make sure Ollama is running before starting the application.
 
-### 6. Run Cognia AI
+### 7. Run Cognia AI
 
 ```bash
 streamlit run web_app.py
 ```
 
-The application will open in your browser.
+The application will open in your browser, usually at:
+
+`http://localhost:8501`
+
+## Running Cognia AI Again
+
+Whenever you close VS Code or stop the application, follow these steps to start Cognia AI again:
+
+1. Open the Cognia-AI project folder in VS Code.
+2. Open a new terminal.
+3. Activate the virtual environment:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+4. Make sure Ollama is running.
+5. Start the application:
+
+```powershell
+streamlit run web_app.py
+```
+
+6. Open the local URL displayed in the terminal.
+
+**Note:** You do not need to reinstall dependencies or download the language model every time. Your virtual environment and downloaded model remain available on your computer.
 
 ## How It Works
 
@@ -123,7 +162,7 @@ The application will open in your browser.
 
 Cognia uses a keyword-based retrieval mechanism to identify relevant information from its local JSON knowledge base.
 
-The retrieved information can provide verified technical explanations, examples, and stored recipes.
+The retrieved information can provide stored technical explanations, examples, and recipes.
 
 This implementation does not currently use vector embeddings or a vector database.
 
@@ -138,7 +177,7 @@ This implementation does not currently use vector embeddings or a vector databas
 ## Future Improvements
 
 - Improve knowledge retrieval and query matching.
-- Expand verified technical knowledge.
+- Expand technical knowledge.
 - Improve programming code validation.
 - Optimize response time and generation quality.
 - Introduce persistent conversation storage.
